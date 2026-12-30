@@ -1,4 +1,4 @@
-// Last updated: 31/12/2026, 00:44:48
+// Last updated: 31/12/2026, 00:48:58
 1class Solution {
 2public:
 3    long long maximumSubarraySum(vector<int>& nums, int k) {
@@ -16,25 +16,23 @@
 15        if( freq.size()  == k)
 16            maxSum = max(windowSum , maxSum);
 17
-18        else
-19             maxSum = 0;
+18        
+19
 20
-21
-22        for ( int j = k; j < nums.size() ; j++){
-23            windowSum += nums[j];
-24            windowSum -= nums[j-k];
-25            freq[nums[j-k]]--;
-26            if(freq[nums[j-k]] == 0)
-27                freq.erase(nums[j-k]);
-28            freq[nums[j]]++;
-29
-30            if( freq.size()  == k)
-31            maxSum = max(windowSum , maxSum);
-32
-33            else
-34             continue;
-35            
-36        }
-37    return maxSum;
-38    }
-39};
+21        for ( int j = k; j < nums.size() ; j++){
+22            windowSum += nums[j];
+23            windowSum -= nums[j-k];
+24            freq[nums[j-k]]--;
+25            if(freq[nums[j-k]] == 0)
+26                freq.erase(nums[j-k]);
+27            freq[nums[j]]++;
+28
+29            if( freq.size()  == k)
+30            maxSum = max(windowSum , maxSum);
+31
+32            
+33            
+34        }
+35    return maxSum;
+36    }
+37};
